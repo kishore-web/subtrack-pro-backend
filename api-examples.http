@@ -1,0 +1,81 @@
+### SubTrack Pro API Examples
+### Use with VS Code REST Client extension or Postman
+
+@baseUrl = http://localhost:5000
+@token = your-jwt-token-here
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Register User
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### Login User
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### Get Current User
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Get All Subscriptions
+GET {{baseUrl}}/api/subscriptions
+Authorization: Bearer {{token}}
+
+### Add Subscription
+POST {{baseUrl}}/api/subscriptions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "serviceName": "Netflix",
+  "category": "Entertainment",
+  "price": 649,
+  "billingCycle": "Monthly",
+  "renewalDate": "2024-12-15",
+  "currency": "INR"
+}
+
+### Add Another Subscription
+POST {{baseUrl}}/api/subscriptions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "serviceName": "Spotify",
+  "category": "Music",
+  "price": 119,
+  "billingCycle": "Monthly",
+  "renewalDate": "2024-12-20",
+  "currency": "INR"
+}
+
+### Get Statistics
+GET {{baseUrl}}/api/subscriptions/stats
+Authorization: Bearer {{token}}
+
+### Update Subscription
+PUT {{baseUrl}}/api/subscriptions/subscription-id-here
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "price": 799,
+  "renewalDate": "2024-12-25"
+}
+
+### Delete Subscription
+DELETE {{baseUrl}}/api/subscriptions/subscription-id-here
+Authorization: Bearer {{token}}
